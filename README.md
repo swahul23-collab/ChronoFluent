@@ -1,11 +1,20 @@
-<div align="center">
+# Chrono-Fluent
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A spoken English practice studio created by **Chronosphere** (**Macro Vision Academy, Burhanpur**) — made for anyone who struggles with spoken English and wants to practice out loud, fix everyday grammar gently, and build real speaking confidence.
 
-  <h1>Built with AI Studio</h2>
+## Run Locally (Free, Self-Hosted, 8 GB RAM)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Chrono-Fluent supports a completely free local mode (`AI_PROVIDER="local"`) using **Ollama** + **Faster-Whisper** + **Kokoro-82M** with zero paid API keys.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+See **`self-host/README.md`** for step-by-step instructions.
 
-</div>
+## Run with Cloud API
+
+1. Copy `.env.example` to `.env` and set `GEMINI_API_KEY`.
+2. Leave `AI_PROVIDER="gemini"`.
+3. Run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+4. Open `http://localhost:3000`.

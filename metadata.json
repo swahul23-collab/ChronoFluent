@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "Practice spoken English out loud, fix everyday grammar gently, and build real speaking confidence at your own pace.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0b0b0d;
+  --color-surface: #141418;
+  --color-surface-muted: #1c1c22;
+  --color-ink: #f4f4f5;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #71717a;
+  --color-rule: #27272f;
+  --color-accent: #ff6b00;
+  --color-accent-hover: #ff851b;
+  --color-clear: #22c55e;
+  --color-refine: #fbbf24;
+  --color-focus: #f87171;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek dark scrollbar for transcript panels */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #2c2c36;
+  border-radius: 3px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 0, 0.55);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth Chrono-Fluent welcome marquee */
+@keyframes chrono-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.chrono-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: chrono-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+.chrono-marquee-wrap:hover .chrono-marquee-track {
+  animation-play-state: paused;
+}
+
+.chrono-wordmark-gradient {
+  background: linear-gradient(100deg, #ffffff 0%, #ff8a33 55%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chrono-btn-primary {
+  background: linear-gradient(135deg, #ff6b00 0%, #ff851b 100%);
+  color: #0b0b0d;
+  font-weight: 600;
+  box-shadow: 0 0 20px -4px rgba(255, 107, 0, 0.52);
+}
+.chrono-btn-primary:hover {
+  background: linear-gradient(135deg, #ff851b 0%, #ff9d47 100%);
+  box-shadow: 0 0 26px -3px rgba(255, 107, 0, 0.68);
+}
+
+.chrono-card-lift {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+.chrono-card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px -14px rgba(255, 107, 0, 0.25);
+  border-color: rgba(255, 107, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
